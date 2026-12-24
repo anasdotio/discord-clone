@@ -1,7 +1,12 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 
-import { createUser, getUserByEmail, getUserByEmailWithPassword } from '../dao/user.dao.js';
+import {
+  createUser,
+  getUserByEmail,
+  getUserByEmailWithPassword,
+  getUserById,
+} from '../dao/user.dao.js';
 import ApiError from '../utils/api-error.js';
 import config from '../config/index.js';
 
@@ -67,5 +72,21 @@ export const loginUser = async ({ email, password }) => {
       email: user.email,
     },
     token,
+  };
+};
+
+export const getCurrentUser = async (userId) => {
+  const user = await getUserById(userId);
+
+  if (!user) {
+    throw new ApiError(404, 'User not found');
+  }
+
+  return {
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+    },
   };
 };

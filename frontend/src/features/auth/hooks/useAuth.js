@@ -1,10 +1,20 @@
-import { useContext } from "react";
+import { useCallback, useContext } from "react";
 import { AuthContext } from "../Auth.Context";
-import { loginApi, registerApi } from "../services/auth.api";
+import { checkAuthApi, loginApi, registerApi } from "../services/auth.api";
 
 export const useAuth = () => {
-  const { user, setUser, loading, setLoading, error, setError } =
-    useContext(AuthContext);
+  const {
+    user,
+    setUser,
+    loading,
+    setLoading,
+    error,
+    setError,
+    isAuthenticated,
+    setIsAuthenticated,
+    setIsInitializing,
+    isInitializing,
+  } = useContext(AuthContext);
 
   const handleLogin = async (userData) => {
     setLoading(true);
@@ -13,6 +23,7 @@ export const useAuth = () => {
     try {
       const result = await loginApi(userData.email, userData.password);
       setUser(result.data.user);
+      setIsAuthenticated(true);
       return result;
     } catch (err) {
       setError(err.message);
@@ -32,6 +43,7 @@ export const useAuth = () => {
       );
       console.log("handleRegister result:", result);
       setUser(result.data.user);
+      setIsAuthenticated(true);
       return result;
     } catch (err) {
       setError(err.message);
@@ -40,11 +52,26 @@ export const useAuth = () => {
     }
   };
 
+  const checkAuth = useCallback(async () => {
+    try {
+      const result = await checkAuthApi();
+      setUser(result.data.user);
+      setIsAuthenticated(true);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsInitializing(false);
+    }
+  }, [setError, setIsAuthenticated, setIsInitializing, setUser]);
+
   return {
     user,
     loading,
     error,
     handleLogin,
     handleRegister,
+    isAuthenticated,
+    isInitializing,
+    checkAuth,
   };
 };

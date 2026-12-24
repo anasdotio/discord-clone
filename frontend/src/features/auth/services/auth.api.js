@@ -11,3 +11,9 @@ export const registerApi = async (name, email, password) => {
   console.log("registerApi response:", response.data);
   return response.data;
 };
+
+export const checkAuthApi = async () => {
+  const response = await http.get("/auth/get-me");
+  console.log("checkAuthApi response:", response.data);
+  return response.data;
+};

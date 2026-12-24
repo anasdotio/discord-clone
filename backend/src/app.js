@@ -3,6 +3,8 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import cookieParser from 'cookie-parser';
+
 import ApiError from './utils/api-error.js';
 import apiResponse from './utils/api-response.js';
 import globalErrorHandler from './middleware/global-error-handler.js';
@@ -24,6 +26,7 @@ app.use(
 );
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 app.use('/api', routes);
 
