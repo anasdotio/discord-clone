@@ -2,7 +2,7 @@ import * as serverDao from '../dao/server.dao.js';
 import ApiError from '../utils/api-error.js';
 
 export const createServer = async (serverData) => {
-  const isAlreadyExist = await serverDao.getServerById(serverData.name);
+  const isAlreadyExist = await serverDao.findServerByName(serverData.name);
 
   if (isAlreadyExist) {
     //throw new Error('Server with this name already exists');

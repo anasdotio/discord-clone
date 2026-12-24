@@ -1,17 +1,18 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+
 import { createUser, getUserByEmail, getUserByEmailWithPassword } from '../dao/user.dao.js';
 import ApiError from '../utils/api-error.js';
+import config from '../config/index.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'change-this-in-production';
+console.log('JWT Secret IN SERVICE:', config.jwtSecret); // Log the JWT secret to verify it's being read correctly
 
 export const generateToken = (user) => {
   return jwt.sign(
     {
       id: user._id,
-      email: user.email,
     },
-    JWT_SECRET,
+    config.jwtSecret,
     {
       expiresIn: process.env.JWT_EXPIRATION || '7d',
     }
