@@ -12,6 +12,11 @@ const serverSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    icon: {
+      type: String,
+      trim: true,
+      default: 'https://example.com/default-server-icon.png', // Replace with your default icon URL
+    },
     owner: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',

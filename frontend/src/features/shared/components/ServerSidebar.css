@@ -1,0 +1,198 @@
+.server-sidebar-screen {
+  min-height: 100vh;
+  background: #313338;
+}
+
+.server-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  display: flex;
+  width: 72px;
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  background: #1e1f22;
+  color: #dbdee1;
+}
+
+.server-sidebar__servers {
+  width: 100%;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.server-sidebar__servers::-webkit-scrollbar {
+  display: none;
+}
+
+.server-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.server-sidebar__item {
+  position: relative;
+  display: grid;
+  width: 72px;
+  min-height: 48px;
+  place-items: center;
+}
+
+.server-sidebar__item.is-active::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 4px;
+  height: 38px;
+  border-radius: 0 4px 4px 0;
+  background: #f2f3f5;
+  content: "";
+  transform: translateY(-50%);
+}
+
+.server-sidebar__server-icon,
+.server-sidebar__create-icon,
+.server-sidebar__profile-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  transition: border-radius 160ms ease, background-color 160ms ease;
+}
+
+.server-sidebar__server-icon {
+  color: #f2f3f5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.server-sidebar__server-icon--lavender {
+  background: #8c82db;
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-size: 19px;
+}
+
+.server-sidebar__server-icon--coral {
+  background: #d98774;
+}
+
+.server-sidebar__server-icon--blue {
+  background: #5d82ac;
+  font-size: 11px;
+}
+
+.server-sidebar__server-icon--mint {
+  background: #6a9c8b;
+  font-size: 17px;
+}
+
+.server-sidebar__server-icon--gold {
+  background: #b99356;
+  font-size: 20px;
+}
+
+.server-sidebar__item.is-active .server-sidebar__server-icon,
+.server-sidebar__server-icon:hover {
+  border-radius: 16px;
+}
+
+.server-sidebar__item--create {
+  margin-top: 3px;
+}
+
+.server-sidebar__item--create::before {
+  position: absolute;
+  top: -6px;
+  left: 17px;
+  width: 38px;
+  height: 1px;
+  background: #3f4147;
+  content: "";
+}
+
+.server-sidebar__create-icon {
+  background: #313338;
+  color: #23a559;
+}
+
+.server-sidebar__create-icon:hover {
+  border-radius: 16px;
+  background: #23a559;
+  color: #fff;
+}
+
+.server-sidebar__create-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.server-sidebar__profile {
+  position: relative;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-top: 12px;
+  border-top: 1px solid #3f4147;
+  padding-top: 12px;
+  box-sizing: content-box;
+}
+
+.server-sidebar__profile-icon {
+  background: #36383e;
+  color: #d6d8dc;
+}
+
+.server-sidebar__profile-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.7;
+}
+
+.server-sidebar__online-indicator {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 13px;
+  height: 13px;
+  border: 3px solid #1e1f22;
+  border-radius: 50%;
+  background: #23a559;
+}
+
+@media (max-height: 420px) {
+  .server-sidebar__list {
+    gap: 5px;
+  }
+
+  .server-sidebar__item {
+    min-height: 40px;
+  }
+
+  .server-sidebar__server-icon,
+  .server-sidebar__create-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
